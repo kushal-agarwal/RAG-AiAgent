@@ -1,0 +1,29 @@
+// Prisma database connection and client definition (SQLite schema)
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String?
+  runs      Run[]
+  createdAt DateTime @default(now())
+}
+
+model Run {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  query     String
+  answer    String
+  history   String   // JSON string of execution history steps
+  createdAt DateTime @default(now())
+}
